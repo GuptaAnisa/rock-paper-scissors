@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors - Enhanced</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div id="heading">
+            <i class="fas fa-gem"></i> Rock Paper Scissors <i class="fas fa-cut"></i>
+        </div>
+
+        <div class="game-area">
+            <div class="choice-label-main">Select Your Choice</div>
+
+            <div class="choices">
+                <div class="choice-container">
+                    <img class="img choice" id="rock" src="rock.jpg" alt="rock img">
+                    <div class="choice-label">Rock</div>
+                </div>
+                <div class="choice-container">
+                    <img class="img choice" id="paper" src="paper.jpg" alt="paper img">
+                    <div class="choice-label">Paper</div>
+                </div>
+                <div class="choice-container">
+                    <img class="img choice" id="scissor" src="scissor.jpg" alt="scissor img">
+                    <div class="choice-label">Scissors</div>
+                </div>
+            </div>
+
+            <div class="scoreboard">
+                <div class="score">
+                    <p id="user-score">0</p>
+                    <p>You</p>
+                </div>
+                <div class="vs">VS</div>
+                <div class="score">
+                    <p id="comp-score">0</p>
+                    <p>Computer</p>
+                </div>
+            </div>
+
+            <div class="msg-container">
+                <p id="msg">Play your move!</p>
+            </div>
+        </div>
+
+        <div class="rules">
+            <h3>Game Rules</h3>
+            <div class="rules-list">
+                <div class="rule-item">
+                    <span class="rule-icon">✊</span>
+                    <span>Rock beats Scissors</span>
+                </div>
+                <div class="rule-item">
+                    <span class="rule-icon">✋</span>
+                    <span>Paper beats Rock</span>
+                </div>
+                <div class="rule-item">
+                    <span class="rule-icon">✌️</span>
+                    <span>Scissors beat Paper</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

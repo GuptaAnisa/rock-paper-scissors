@@ -1,0 +1,396 @@
+# Query: 
+# ContextLines: 1
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aetherial Alchemy: The Elemental Brews - Interactive GDD</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Quattrocento:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Enchanted Parchment -->
+    <!-- Application Structure Plan: The SPA is structured as an interactive "Game Design Dashboard" with four main sections: "The Vision," "Gameplay Loop," "World & Aesthetic," and "The Blueprint." A sticky top navigation allows users to jump between these thematic sections. This structure was chosen over a linear document to allow stakeholders to quickly access specific parts of the game design (e.g., a gameplay designer can jump straight to mechanics, while a marketing person can focus on the vision and business plan). Key interactions include clickable cards to reveal detailed information on power-ups and a tabbed interface for business strategies, making the dense information digestible and explorable rather than static. -->
+    <!-- Visualization & Content Choices: Since the source report is a qualitative GDD, traditional data charts are not applicable. Instead, information is visualized through interactive components. For 'Core Gameplay Mechanics,' the goal is to explain complex rules. This is achieved with interactive cards for each Power-Up. Clicking a card reveals a detail pane with a simple CSS-animated diagram showing how the power-up is formed and its effect. This is more intuitive than text. For 'Theme & Art Direction,' a gallery of styled divs represents the elemental 'Tiles,' giving a feel for the game's visual identity. For 'Monetization' and other business topics, a tabbed interface organizes large blocks of text, making them easy to compare and digest. All visualizations are built with HTML/CSS/JS. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            background-color: #fdf6e3;
+            color: #5d4037;
+            font-family: 'Quattrocento', serif;
+        }
+        h1, h2, h3, .font-cinzel {
+            font-family: 'Cinzel Decorative', cursive;
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .nav-link.active, .nav-link:hover {
+            color: #d97706;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            background-color: #d97706;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        .nav-link.active::after, .nav-link:hover::after {
+            width: 100%;
+        }
+        .card {
+            background-color: #f3eada;
+            border: 1px solid #dcd1b8;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .tab-button.active {
+            background-color: #d97706;
+            color: #fdf6e3;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .essence-tile {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2), 0 2px 2px rgba(255,255,255,0.4);
+            border: 2px solid rgba(255,255,255,0.8);
+        }
+        .powerup-demo-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 30px);
+            gap: 4px;
+        }
+        .powerup-demo-tile {
+            width: 30px;
+            height: 30px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-stone-800/80 backdrop-blur-sm text-[#fdf6e3] sticky top-0 z-50 shadow-lg">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <h1 class="text-2xl font-bold font-cinzel">Aetherial Alchemy</h1>
+            <div class="hidden md:flex space-x-8">
+                <a href="#vision" class="nav-link text-lg">The Vision</a>
+                <a href="#gameplay" class="nav-link text-lg">Gameplay Loop</a>
+                <a href="#world" class="nav-link text-lg">World & Aesthetic</a>
+                <a href="#blueprint" class="nav-link text-lg">The Blueprint</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="vision" class="min-h-screen container mx-auto px-6 py-16 flex flex-col items-center justify-center text-center">
+            <h1 class="text-5xl md:text-7xl font-bold text-amber-800">Aetherial Alchemy</h1>
+            <h2 class="text-3xl md:text-5xl font-cinzel text-amber-700 mt-2">The Elemental Brews</h2>
+            <p class="mt-8 max-w-3xl text-lg text-stone-700">
+                This document outlines the vision for Aetherial Alchemy, a match-3 puzzle game set in a vibrant fantasy world. It's designed for casual players who enjoy deep progression, beautiful art, and satisfying puzzle mechanics. This section provides a high-level overview of the game's core concept, target audience, and what makes it a unique experience.
+            </p>
+            <div class="mt-12 grid md:grid-cols-3 gap-8 w-full max-w-5xl">
+                <div class="card p-6 rounded-lg">
+                    <h3 class="text-2xl font-bold font-cinzel text-amber-800">Genre</h3>
+                    <p class="mt-2 text-stone-600">A Match-3 Puzzle game with strong narrative elements and a deep, rewarding progression system.</p>
+                </div>
+                <div class="card p-6 rounded-lg">
+                    <h3 class="text-2xl font-bold font-cinzel text-amber-800">Target Audience</h3>
+                    <p class="mt-2 text-stone-600">Casual mobile gamers of all ages, puzzle enthusiasts, and fans of fantasy worlds seeking an immersive and relaxing experience.</p>
+                </div>
+                <div class="card p-6 rounded-lg">
+                    <h3 class="text-2xl font-bold font-cinzel text-amber-800">Unique Selling Proposition</h3>
+                    <p class="mt-2 text-stone-600">Combines classic match-3 gameplay with a rich, original fantasy theme centered on elemental magic, alchemy, and collecting mythical spirits.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="gameplay" class="py-20 bg-stone-200/50">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center text-amber-800 font-cinzel">The Gameplay Loop</h2>
+                <p class="mt-4 max-w-3xl mx-auto text-center text-stone-700">
+                    At its heart, Aetherial Alchemy is about the satisfying process of matching elemental essences. This section breaks down the core mechanics, from the basic objective to the powerful combinations players can create. Click on each Power-Up card to see a visual demonstration of how it's created and its effect on the board.
+                </p>
+
+                <div class="mt-12 grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="card p-6 rounded-lg text-center">
+                        <h3 class="font-bold text-xl font-cinzel">Objective</h3>
+                        <p class="mt-2 text-sm">Match 3+ identical elemental essences to clear them from the board and complete level-specific goals, like collecting target amounts or clearing obstacles.</p>
+                    </div>
+                    <div class="card p-6 rounded-lg text-center">
+                        <h3 class="font-bold text-xl font-cinzel">Grid & Obstacles</h3>
+                        <p class="mt-2 text-sm">Navigate a 9x9 grid filled with challenges like Crystalline Blocks that need adjacent matches to break and Spirit Traps that lock essences in place.</p>
+                    </div>
+                     <div class="card p-6 rounded-lg text-center">
+                        <h3 class="font-bold text-xl font-cinzel">Movement</h3>
+                        <p class="mt-2 text-sm">Simply swipe or tap adjacent essences to swap their positions. A swap is only valid if it creates a match, providing intuitive and mistake-free control.</p>
+                    </div>
+                    <div class="card p-6 rounded-lg text-center">
+                        <h3 class="font-bold text-xl font-cinzel">Cascading Effects</h3>
+                        <p class="mt-2 text-sm">Cleared essences cause new ones to fall from above, potentially creating chain reactions of new matches for high scores and spectacular board clears.</p>
+                    </div>
+                </div>
+                
+                <h3 class="text-3xl font-bold text-center text-amber-800 font-cinzel mt-16 mb-8">Powerful Alchemical Creations</h3>
+                <div id="powerup-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <div class="card rounded-lg p-6 cursor-pointer" data-powerup="bolt">
+                        <h3 class="text-2xl font-bold font-cinzel text-amber-800">Elemental Bolt</h3>
+                        <p class="mt-2 text-stone-600">Created by matching 4 essences in a line. Clears an entire row or column.</p>
+                        <div class="powerup-details hidden mt-4 bg-stone-800 text-white p-4 rounded-md">
+                            <p class="font-bold mb-2">How to Create:</p>
+                            <div class="powerup-demo-grid mx-auto">
+                                <div class="powerup-demo-tile bg-red-500"></div>
+                                <div class="powerup-demo-tile bg-red-500"></div>
+                                <div class="powerup-demo-tile bg-red-500"></div>
+                                <div class="powerup-demo-tile bg-red-500"></div>
+                            </div>
+                            <p class="font-bold mt-4 mb-2">Effect:</p>
+                            <p class="text-sm">Clears all essences in its row or column when activated.</p>
+                        </div>
+                    </div>
+
+                    <div class="card rounded-lg p-6 cursor-pointer" data-powerup="core">
+                        <h3 class="text-2xl font-bold font-cinzel text-amber-800">Primal Core</h3>
+                        <p class="mt-2 text-stone-600">Created by matching 5 essences in a line. Clears all essences of one type.</p>
+                        <div class="powerup-details hidden mt-4 bg-stone-800 text-white p-4 rounded-md">
+                            <p class="font-bold mb-2">How to Create:</p>
+                             <div class="powerup-demo-grid mx-auto" style="grid-template-columns: repeat(5, 30px);">
+                                <div class="powerup-demo-tile bg-blue-500"></div>
+                                <div class="powerup-demo-tile bg-blue-500"></div>
+                                <div class="powerup-demo-tile bg-blue-500"></div>
+                                <div class="powerup-demo-tile bg-blue-500"></div>
+                                <div class="powerup-demo-tile bg-blue-500"></div>
+                            </div>
+                            <p class="font-bold mt-4 mb-2">Effect:</p>
+                            <p class="text-sm">When swapped with an essence, it clears all essences of that type from the board.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card rounded-lg p-6 cursor-pointer" data-powerup="bloom">
+                        <h3 class="text-2xl font-bold font-cinzel text-amber-800">Nexus Bloom</h3>
+                        <p class="mt-2 text-stone-600">Created by an L or T shape match. Clears a 3x3 area.</p>
+                        <div class="powerup-details hidden mt-4 bg-stone-800 text-white p-4 rounded-md">
+                           <p class="font-bold mb-2">How to Create:</p>
+                             <div class="powerup-demo-grid mx-auto" style="grid-template-columns: repeat(3, 30px);">
+                                <div class="powerup-demo-tile"></div>
+                                <div class="powerup-demo-tile bg-green-500"></div>
+                                <div></div>
+                                <div class="powerup-demo-tile bg-green-500"></div>
+                                <div class="powerup-demo-tile bg-green-500"></div>
+                                <div class="powerup-demo-tile bg-green-500"></div>
+                                <div></div>
+                                <div class="powerup-demo-tile bg-green-500"></div>
+                                <div></div>
+                            </div>
+                            <p class="font-bold mt-4 mb-2">Effect:</p>
+                            <p class="text-sm">Explodes to clear all surrounding essences in a 3x3 square.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="world" class="py-20">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center text-amber-800 font-cinzel">World & Aesthetic</h2>
+                <p class="mt-4 max-w-3xl mx-auto text-center text-stone-700">
+                    The world of Aeridor is brought to life through a vibrant, hand-painted art style inspired by classic fantasy and Studio Ghibli. The goal is to create an enchanting and immersive experience. This section showcases the designs for the core elemental essences and outlines the principles of our user interface design.
+                </p>
+
+                <div class="mt-12">
+                     <h3 class="text-3xl font-bold text-center text-amber-800 font-cinzel mb-8">The Elemental Essences</h3>
+                     <div class="flex justify-center items-center flex-wrap gap-4 md:gap-8">
+                        <div class="flex flex-col items-center">
+                           <div class="essence-tile" style="background-color: #ef4444; border-color: #fca5a5;">🔥</div>
+                           <span class="mt-2 font-bold">Fire</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="essence-tile" style="background-color: #3b82f6; border-color: #93c5fd;">💧</div>
+                            <span class="mt-2 font-bold">Water</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                           <div class="essence-tile" style="background-color: #22c55e; border-color: #86efac;">🍃</div>
+                           <span class="mt-2 font-bold">Earth</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="essence-tile" style="background-color: #a855f7; border-color: #d8b4fe;">💨</div>
+                            <span class="mt-2 font-bold">Air</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="essence-tile" style="background-color: #facc15; border-color: #fde047;">✨</div>
+                            <span class="mt-2 font-bold">Light</span>
+                        </div>
+                         <div class="flex flex-col items-center">
+                           <div class="essence-tile" style="background-color: #4b5563; border-color: #9ca3af;">🌙</div>
+                           <span class="mt-2 font-bold">Shadow</span>
+                        </div>
+                     </div>
+                </div>
+                
+                <div class="mt-16 grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h3 class="text-3xl font-bold text-amber-800 font-cinzel mb-4">UI & UX Principles</h3>
+                        <p class="text-stone-700 mb-4">The user interface is designed to be clean, intuitive, and magical. Using a parchment and rune aesthetic, the UI provides all necessary information without cluttering the screen. Controls are simple tap-and-swipe gestures, ensuring accessibility for all players.</p>
+                        <ul class="list-disc list-inside space-y-2 text-stone-600">
+                            <li><strong>Top Bar:</strong> Clear display of moves, score, and level objectives.</li>
+                            <li><strong>Bottom Bar:</strong> Easy access to pre-game boosters and power-ups.</li>
+                            <li><strong>Pop-ups:</strong> Unobtrusive hints and reward notifications.</li>
+                            <li><strong>Sound Design:</strong> Satisfying pops, chimes, and elemental sounds enhance the experience.</li>
+                        </ul>
+                    </div>
+                    <div class="card p-4 rounded-lg">
+                        <div class="bg-stone-800 rounded-md p-4 text-white">
+                            <div class="flex justify-between items-center border-b border-stone-600 pb-2">
+                                <div>Moves: 25</div>
+                                <div>Objectives: 🔥 x20</div>
+                                <div>Score: 12,500</div>
+                            </div>
+                            <div class="text-center my-16 font-cinzel text-2xl text-stone-400">[ Game Board Area ]</div>
+                            <div class="flex justify-around items-center border-t border-stone-600 pt-2">
+                                <div>Booster 1</div>
+                                <div>Booster 2</div>
+                                <div>Booster 3</div>
+                            </div>
+                        </div>
+                        <p class="text-center mt-2 text-sm text-stone-500">Simplified UI Layout</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="blueprint" class="py-20 bg-stone-200/50">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center text-amber-800 font-cinzel">The Business Blueprint</h2>
+                <p class="mt-4 max-w-3xl mx-auto text-center text-stone-700">
+                    A successful game requires a solid plan for monetization, community engagement, and long-term support. This section outlines our strategies for making Aetherial Alchemy a sustainable and evolving experience for its players. Click the tabs below to explore each aspect of our business and community plan.
+                </p>
+                <div class="mt-12 max-w-4xl mx-auto">
+                    <div class="flex border-b-2 border-amber-800/20 mb-6">
+                        <button class="tab-button flex-1 p-3 font-bold font-cinzel text-lg transition-colors duration-300" data-tab="monetization">Monetization</button>
+                        <button class="tab-button flex-1 p-3 font-bold font-cinzel text-lg transition-colors duration-300" data-tab="social">Social Features</button>
+                        <button class="tab-button flex-1 p-3 font-bold font-cinzel text-lg transition-colors duration-300" data-tab="postlaunch">Post-Launch</button>
+                    </div>
+                    <div id="monetization" class="tab-content card p-6 rounded-lg">
+                        <h3 class="text-2xl font-bold font-cinzel text-amber-800 mb-4">Monetization Strategy</h3>
+                        <p class="mb-2">A player-friendly free-to-play model designed to be non-intrusive.</p>
+                        <ul class="list-disc list-inside space-y-2 text-stone-600">
+                            <li><strong>In-App Purchases:</strong> Optional purchases for extra moves, lives, and pre-game boosters. Also includes cosmetic items like cauldron skins and creature companions.</li>
+                            <li><strong>Rewarded Ads:</strong> Players can choose to watch ads in exchange for free rewards, like an extra life or more moves on a tricky level.</li>
+                            <li><strong>Subscription:</strong> An optional "Alchemist's Guild Pass" for dedicated players, offering an ad-free experience, daily bonuses, and exclusive content.</li>
+                        </ul>
+                    </div>
+                    <div id="social" class="tab-content card p-6 rounded-lg">
+                        <h3 class="text-2xl font-bold font-cinzel text-amber-800 mb-4">Social & Community</h3>
+                        <p class="mb-2">Fostering a sense of community to enhance player retention and enjoyment.</p>
+                        <ul class="list-disc list-inside space-y-2 text-stone-600">
+                             <li><strong>Leaderboards:</strong> Global and friend-based leaderboards to encourage friendly competition.</li>
+                             <li><strong>Challenges & Events:</strong> Limited-time events like "Brewing Contests" and "Elemental Rifts" with exclusive rewards to keep the game fresh.</li>
+                             <li><strong>Friend System:</strong> Connect with friends to send and receive lives, and see their progress on the world map.</li>
+                        </ul>
+                    </div>
+                    <div id="postlaunch" class="tab-content card p-6 rounded-lg">
+                        <h3 class="text-2xl font-bold font-cinzel text-amber-800 mb-4">Post-Launch Support</h3>
+                        <p class="mb-2">A commitment to continuous improvement and new content.</p>
+                         <ul class="list-disc list-inside space-y-2 text-stone-600">
+                             <li><strong>Regular Updates:</strong> A robust pipeline of new chapters ("Sky-Islands"), hundreds of new levels, new mechanics, and new mythical creatures.</li>
+                             <li><strong>LiveOps:</strong> Ongoing daily quests, seasonal events (e.g., "Winter Solstice Elixir"), and special promotions to drive engagement.</li>
+                             <li><strong>Community Feedback:</strong> Actively listening to the player community to guide future updates and improvements.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="bg-stone-800 text-[#fdf6e3]">
+        <div class="container mx-auto px-6 py-4 text-center">
+            <p>&copy; 2025 Aetherial Alchemy Game Design. All concepts are illustrative.</p>
+        </div>
+    </footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Navigation scroll highlighting
+    const sections = document.querySelectorAll('main section');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                navLinks.forEach(link => {
+                    link.classList.toggle('active', link.getAttribute('href').substring(1) === entry.target.id);
+                });
+            }
+        });
+    }, { rootMargin: "-50% 0px -50% 0px" });
+
+    sections.forEach(section => observer.observe(section));
+
+    // Power-up card interaction
+    const powerupCards = document.querySelectorAll('#powerup-grid .card');
+    powerupCards.forEach(card => {
+        card.addEventListener('click', () => {
+            const details = card.querySelector('.powerup-details');
+            const wasOpen = !details.classList.contains('hidden');
+
+            // Close all other cards first
+            powerupCards.forEach(otherCard => {
+                otherCard.querySelector('.powerup-details').classList.add('hidden');
+            });
+            
+            // Toggle the clicked card
+            if (!wasOpen) {
+                details.classList.remove('hidden');
+            }
+        });
+    });
+
+    // Tab functionality
+    const tabButtons = document.querySelectorAll('.tab-button');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    function activateTab(tabId) {
+        tabButtons.forEach(button => {
+            button.classList.toggle('active', button.dataset.tab === tabId);
+        });
+        tabContents.forEach(content => {
+            content.classList.toggle('active', content.id === tabId);
+        });
+    }
+
+    tabButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            activateTab(button.dataset.tab);
+        });
+    });
+
+    // Set initial active tab
+    activateTab('monetization');
+    
+    // Set initial active nav link
+    navLinks[0].classList.add('active');
+});
+</script>
+
+</body>
+</html>
